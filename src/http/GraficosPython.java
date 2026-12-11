@@ -1,7 +1,5 @@
 package http;
 
-import dao.DashboardDAO.PedidoLinha;
-
 import java.io.IOException;
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
@@ -11,10 +9,12 @@ import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
 
+import dao.DashboardDAO.PedidoLinha;
+
 /** Chama o script Python que gera o boxplot (único gráfico que não é desenhado pelo Chart.js). */
 public class GraficosPython {
     public static final Path PASTA_SAIDA = Path.of("graficos_gerados");
-    private static final Path SCRIPT = Path.of("python", "graficos.py");
+    private static final Path SCRIPT = Path.of("python", "Graficos.py");
 
     private static final String[] COMANDOS_PYTHON = {"python", "python3", "py"};
 
