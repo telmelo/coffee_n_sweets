@@ -1,0 +1,8 @@
+.git
+out/
+config.properties
+graficos_gerados/
+.vscode/
+.idea/
+*.class
+**/*.class

@@ -19,16 +19,29 @@ public class Conexao {
         try (InputStream in = new FileInputStream("config.properties")) {
             p.load(new InputStreamReader(in, StandardCharsets.UTF_8));
         } catch (IOException e) {
-            System.err.println("Não foi possível ler config.properties: " + e.getMessage());
-            System.err.println("Copie config.properties para config.properties e ajuste os valores.");
+            // na nuvem não há config.properties: as credenciais vêm das variáveis de ambiente
+            if (vazio(System.getenv("DB_URL"))) {
+                System.err.println("Não foi possível ler config.properties: " + e.getMessage());
+                System.err.println("Copie config.properties.example para config.properties e ajuste os valores.");
+            }
         }
         return p;
     }
 
+    private static boolean vazio(String texto) {
+        return texto == null || texto.isEmpty();
+    }
+
+    // variável de ambiente tem prioridade; sem ela, usa o valor de config.properties
+    private static String valor(String chave) {
+        String ambiente = System.getenv(chave);
+        return vazio(ambiente) ? config.getProperty(chave) : ambiente;
+    }
+
     public static Connection getConexao() throws SQLException {
         return DriverManager.getConnection(
-                config.getProperty("DB_URL"),
-                config.getProperty("DB_USER"),
-                config.getProperty("DB_PASSWORD"));
+                valor("DB_URL"),
+                valor("DB_USER"),
+                valor("DB_PASSWORD"));
     }
 }
